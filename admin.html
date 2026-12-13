@@ -209,7 +209,7 @@ async function syncSharedProducts(){if(!db)throw new Error("Firestore unavailabl
 function showTab(tab){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===tab));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));renderAll()}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-const BULK_COLUMNS=["SKU (optional)","Product Name","Category","Price","Discount %","Stock","Description","Collection","Featured (Yes/No)","Image 1 URL","Image 2 URL","Image 3 URL","Image 4 URL","Image 5 URL","Video URL","Video After Image"];
+const BULK_COLUMNS=["SKU (optional)","Product Name","Category","Price","Discount %","Stock","Description","Collection","Featured (Yes/No)","Image 1 URL","Image 2 URL","Image 3 URL","Image 4 URL","Image 5 URL","Video URL","Video After Image","Department"];
 function downloadProductTemplate(){
  if(!window.XLSX){alert("Excel library is loading. Please try again.");return}
  const sample=[["VEL-TS-001","Classic Cotton T-Shirt","T-Shirts",499,10,25,"Soft everyday cotton T-shirt","New Arrivals","Yes","https://example.com/product-image.jpg","","","","","",1]];
@@ -221,7 +221,7 @@ function importBulkProducts(event){
  const msg=document.getElementById("bulkUploadMsg");msg.textContent="Reading file…";
  if(!window.XLSX){msg.textContent="Excel library could not load. Check internet and refresh.";event.target.value="";return}
  const reader=new FileReader();
- reader.onload=function(e){try{
+ reader.onload=async function(e){try{
   const wb=XLSX.read(e.target.result,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:"",raw:false});
   if(!rows.length)throw new Error("The sheet is empty. Add product rows below the header row.");
   const hm={};Object.keys(rows[0]).forEach(k=>hm[k.trim().toLowerCase()]=k);
@@ -238,14 +238,14 @@ function importBulkProducts(event){
    const images=[1,2,3,4,5].map(n=>String(pick(r,"Image "+n+" URL","Image"+n,"Image "+n)).trim()).filter(Boolean),videoUrl=String(pick(r,"Video URL","Video")).trim();
    if(images.some(u=>!/^https?:\/\//i.test(u))||(videoUrl&&!/^https?:\/\//i.test(videoUrl))){errors.push("Row "+row+": Image/video URLs must start with http:// or https://.");return}
    const featured=String(pick(r,"Featured (Yes/No)","Featured")).trim().toLowerCase();
-   incoming.push({sku,name,cat,price:Number(pr),discount,stock:Number(st),description:String(pick(r,"Description","Product Description")).trim(),collection:String(pick(r,"Collection","Product Collection")).trim(),featured:featured?["yes","true","1","y"].includes(featured):false,images,image:images[0]||"",videoUrl,videoAfterImage:Math.max(0,Number(pick(r,"Video After Image"))||0)});
+   incoming.push({sku,name,department:String(pick(r,"Department","Gender","Audience")).trim()||"Women",cat,price:Number(pr),discount,stock:Number(st),description:String(pick(r,"Description","Product Description")).trim(),collection:String(pick(r,"Collection","Product Collection")).trim(),featured:featured?["yes","true","1","y"].includes(featured):false,images,image:images[0]||"",videoUrl,videoAfterImage:Math.max(0,Number(pick(r,"Video After Image"))||0)});
   });
   if(errors.length){msg.textContent="Upload stopped due to "+errors.length+" row error(s).";alert("No products imported. Fix these rows and upload again:\n\n"+errors.slice(0,12).join("\n"));return}
   if(!incoming.length)throw new Error("No product rows found. Use the downloaded template with its header row.");
   const updated=products.slice();let added=0,changed=0;
   incoming.forEach(p=>{const idx=updated.findIndex(x=>p.sku?String(x.sku||"")===p.sku:(x.name||"").trim().toLowerCase()===p.name.toLowerCase()&&(x.cat||"").trim().toLowerCase()===p.cat.toLowerCase());const old=idx>=0?updated[idx]:null;const obj={...p,id:old?old.id:Date.now()+added+changed,sku:p.sku||(old&&old.sku)||""};if(idx>=0){updated[idx]=obj;changed++}else{updated.unshift(obj);added++}});
-  products=updated;save(KEY_P,products);renderAll();msg.textContent="Import complete: "+added+" added, "+changed+" updated. Saved in this browser.";
-  alert("Excel import complete!\nAdded: "+added+"\nUpdated: "+changed+"\n\nImportant: products are currently saved in this browser. Shared live updates for all customers require connecting the catalogue to Firestore.");
+  products=updated;save(KEY_P,products);await syncSharedProducts();renderAll();msg.textContent="Import complete: "+added+" added, "+changed+" updated. Published online for all customers.";
+  alert("Excel import complete!\nAdded: "+added+"\nUpdated: "+changed+"\n\nProducts have been published to the shared online catalogue.");
  }catch(err){console.error(err);msg.textContent=err.message||"Could not read this file."}finally{event.target.value=""}};
  reader.onerror=function(){msg.textContent="Could not read this file. Try another file.";event.target.value=""};reader.readAsArrayBuffer(file);
 }
