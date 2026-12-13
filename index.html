@@ -544,6 +544,42 @@ body{background:#f7efe5!important;color:#2a160f!important}
 }
 @media(prefers-reduced-motion:reduce){.vqModel,.vqRunwayBag{animation:none!important}}
 </style>
+<style id="vq-full-runway-upgrade">
+.vq3DRackSection{padding:84px 5% 58px;background:#eae3d8;color:#2a2119;overflow:hidden}
+.vq3DRackIntro{max-width:600px;margin:0 auto 45px;text-align:center}
+.vq3DRackIntro>span,.vqRackFoot{font-size:9px;letter-spacing:2px;color:#8e7558}
+.vq3DRackIntro h2{font:500 clamp(42px,6vw,72px)/1 Georgia,serif;margin:14px 0;color:#30251c}
+.vq3DRackIntro h2 i{font-weight:400;color:#a07d54}
+.vq3DRackIntro p{font:14px/1.6 Georgia,serif;color:#74685a}
+.vq3DRack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;perspective:1200px;align-items:start}
+.vqHangerCard{position:relative;min-width:0;padding-top:30px;transform:rotateY(calc((var(--rack-index) - 3.5)*1.2deg));transform-style:preserve-3d;animation:vqRackEnter .8s both;animation-delay:calc(var(--rack-index)*80ms)}
+.vqHanger{height:30px;position:absolute;top:0;left:50%;width:70%;transform:translateX(-50%);z-index:2}
+.vqHanger:before{content:"";position:absolute;left:50%;top:-8px;width:11px;height:14px;border:1.5px solid #8c785f;border-bottom:0;border-radius:10px 10px 0 0;transform:translateX(-50%)}
+.vqHanger span{position:absolute;left:50%;top:5px;width:100%;height:20px;border-top:2px solid #9b876e;transform:translateX(-50%);clip-path:polygon(0 0,50% 100%,100% 0,100% 10%,50% 100%,0 10%)}
+.vqHanger i{position:absolute;left:50%;top:5px;width:2px;height:19px;background:#9b876e}
+.vqHangerPhoto{display:block;position:relative;height:clamp(210px,27vw,360px);background:#dcd1c3;overflow:hidden;box-shadow:0 18px 35px #3d2c1b1c;transform-origin:top center;transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+.vqHangerCard:hover .vqHangerPhoto{transform:rotateY(-7deg) rotateX(2deg) translateY(-7px);box-shadow:0 28px 45px #3d2c1b30}
+.vqHangerPhoto img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s}
+.vqHangerCard:hover .vqHangerPhoto img{transform:scale(1.045)}
+.vqHangerNo{position:absolute;top:12px;left:12px;font:10px Georgia,serif;letter-spacing:2px;color:white;text-shadow:0 1px 5px #000}
+.vqHangerFallback{height:100%;display:grid;place-items:center;font:22px Georgia,serif;letter-spacing:4px;color:#8b765d}
+.vqHangerInfo{padding:14px 2px 0;display:grid;gap:7px}
+.vqHangerInfo small{font-size:8px;letter-spacing:1.7px;color:#947957}
+.vqHangerInfo b{font:17px Georgia,serif;font-weight:400;color:#2c241c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vqHangerInfo>span{font-size:12px;color:#554637}
+.vqHangerInfo del{margin-left:8px;color:#998b7b}
+.vqHangerInfo button{justify-self:start;border:0;border-bottom:1px solid #8e7558;background:transparent;padding:7px 0;font-size:8px;letter-spacing:1.5px;color:#443326}
+.vqRackFoot{display:flex;justify-content:space-between;gap:15px;margin-top:38px;border-top:1px solid #cfc3b2;padding-top:17px}
+.vqRackFoot a{color:#49392b}
+.vqRackLoading{grid-column:1/-1;text-align:center;padding:50px 10px;font:13px Georgia,serif;letter-spacing:2px;color:#89745c}
+@keyframes vqRackEnter{from{opacity:0;transform:translateY(28px) rotateY(0)}to{opacity:1}}
+@supports(animation-timeline:view()){
+ .vqHangerCard{animation:vqScrollReveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ @keyframes vqScrollReveal{from{opacity:.35;transform:translateY(45px) rotateY(0)}to{opacity:1;transform:translateY(0) rotateY(0)}}
+}
+@media(max-width:800px){.vq3DRack{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.vqHangerPhoto{height:clamp(220px,58vw,340px)}.vq3DRackSection{padding:58px 5% 42px}.vq3DRackIntro{margin-bottom:28px}.vqHangerInfo b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.vqHangerCard,.vqHangerPhoto,.vqHangerPhoto img{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="topbar">FREE SHIPPING ON ORDERS ABOVE ₹999 &nbsp; • &nbsp; EASY 7-DAY RETURNS</div>
@@ -582,6 +618,11 @@ body{background:#f7efe5!important;color:#2a160f!important}
     <a href="shop.html"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=520&q=85" alt="Fashion accessories"><span>04 / ACCESSORIES</span></a>
     <a href="shop.html"><img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=520&q=85" alt="Seasonal fashion"><span>05 / NEW SEASON</span></a>
   </div>
+</section>
+<section class="vq3DRackSection" aria-label="Shop the VELQORO runway rack">
+ <div class="vq3DRackIntro"><span>THE NEW SEASON / PIECES TO KEEP</span><h2>On the <i>rail.</i></h2><p>Discover the pieces behind the look. Select a piece to explore the collection.</p></div>
+ <div class="vq3DRack" id="vq3DRack"><div class="vqRackLoading">THE LATEST VELQORO EDIT</div></div>
+ <div class="vqRackFoot"><span>CURATED WITH INTENTION</span><a href="shop.html">SHOP ALL PIECES ↗</a></div>
 </section>
 
 
@@ -626,6 +667,15 @@ function safeText(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&l
 function applyHomeSettings(){const s=getHomeSettings();const eyebrow=document.querySelector(".heroCopy .eyebrow"),heading=document.querySelector(".heroCopy h1"),subtitle=document.querySelector(".heroCopy p"),button=document.querySelector(".heroCopy .primary"),bar=document.querySelector(".topbar"),best=document.querySelector("#new h2"),saleTitle=document.querySelector("#sale h2"),saleDesc=document.querySelector(".saleIntro");if(eyebrow)eyebrow.textContent=s.eyebrow;if(heading)heading.innerHTML=safeText(s.heading).replace(/\\n/g,"<br>");if(subtitle)subtitle.textContent=s.subtitle;if(button){button.textContent=s.button+" →";button.href=s.buttonLink||"#collections"}if(bar)bar.textContent=s.announcement;if(best)best.textContent=s.bestTitle;if(saleTitle)saleTitle.textContent=s.saleTitle;if(saleDesc)saleDesc.textContent=s.saleDesc;const tiles=[...document.querySelectorAll(".collectionTiles .collectionTile")];tiles.forEach((tile,i)=>{const n=i+1;if(s["tile"+n+"Title"]){const strong=tile.querySelector(".tileLabel strong");if(strong)strong.textContent=s["tile"+n+"Title"]}if(s["tile"+n+"Image"]&&tile.querySelector("img"))tile.querySelector("img").src=s["tile"+n+"Image"];if(s["tile"+n+"Link"])tile.href=s["tile"+n+"Link"]});const story=document.querySelector(".story"),storyEyebrow=document.querySelector(".storyText .eyebrow"),storyHeading=document.querySelector(".storyText h2"),storyText=document.querySelector(".storyText p"),storyButton=document.querySelector(".storyText .primary"),newsletter=document.querySelector(".news"),newsletterHeading=document.querySelector(".news h2"),newsletterText=document.querySelector(".news p");if(storyEyebrow)storyEyebrow.textContent=s.storyEyebrow;if(storyHeading)storyHeading.innerHTML=safeText(s.storyHeading).replace(/\\n/g,"<br>");if(storyText)storyText.textContent=s.storyText;if(storyButton){storyButton.textContent=s.storyButton+" →";storyButton.href=s.storyButtonLink||"shop.html"}if(newsletterHeading)newsletterHeading.textContent=s.newsletterHeading;if(newsletterText)newsletterText.textContent=s.newsletterText;const saleSection=document.querySelector(".saleSection"),newsletterForm=document.querySelector(".news");if(saleSection)saleSection.style.display=s.showSale==="no"?"none":"";if(story)story.style.display=s.showStory==="no"?"none":"";if(newsletterForm)newsletterForm.style.display=s.showNewsletter==="no"?"none":"";
 const visual=document.querySelector(".heroVisual");if(visual&&s.mediaUrl){let media="",url=s.mediaUrl.trim();if(s.mediaType==="video"&&url.startsWith("http"))media='<video src="'+safeText(url)+'" autoplay muted loop playsinline controls style="width:100%;height:100%;object-fit:cover"></video>';else if(s.mediaType==="instagram"){const m=url.match(/instagram\.com\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);if(m)media='<iframe src="https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed" title="Instagram fashion video" allowfullscreen style="width:100%;height:100%;border:0"></iframe>';else media='<a href="'+safeText(url)+'" target="_blank" rel="noopener" class="primary">Watch on Instagram ↗</a>'}else if(url.startsWith("http"))media='<img src="'+safeText(url)+'" alt="VELQORO banner" style="width:100%;height:100%;object-fit:cover">';if(media){visual.innerHTML='<div class="heroMediaLayer">'+media+'</div><div class="tag">VELQORO<br>COLLECTION</div>';visual.style.position="relative";visual.style.overflow="hidden";let st=document.getElementById("homeMediaStyles");if(!st){st=document.createElement("style");st.id="homeMediaStyles";document.head.appendChild(st)}st.textContent=".heroVisual:before{display:none!important}.heroVisual .heroMediaLayer{position:absolute;inset:0;z-index:1}.heroVisual .tag{z-index:2}.heroVisual .heroMediaLayer img,.heroVisual .heroMediaLayer video,.heroVisual .heroMediaLayer iframe{width:100%;height:100%;object-fit:cover}.heroVisual .heroMediaLayer iframe{background:#000}"}}const supportEmail=document.getElementById("supportEmailLink"),supportPhone=document.getElementById("supportPhoneLink");if(supportEmail){const email=String(s.supportEmail||"velq0r00@gmail.com").trim();supportEmail.textContent=email;supportEmail.href="mailto:"+email}if(supportPhone){const phone=String(s.supportPhone||"8054862251").trim();supportPhone.textContent=phone;supportPhone.href="tel:"+phone.replace(/[^0-9+]/g,"")}}
 function homeCard(p){const price=Number(p.price||0),discount=Number(p.discount||0),now=Math.round(price*(1-discount/100)),imgs=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);return '<article class="card"><div class="pic">'+(discount?'<span class="badge">SALE</span>':"")+(imgs[0]?'<img src="'+safeText(imgs[0])+'" alt="'+safeText(p.name)+'">':'<div class="mini"></div>')+'</div><div class="info"><div class="cat">'+safeText(p.collection||p.cat||"VELQORO")+'</div><h3>'+safeText(p.name)+'</h3><div class="price">'+money(now)+(discount?'<span class="old">'+money(price)+'</span>':"")+'</div><button class="add" data-id="'+p.id+'" onclick="add('+p.id+')">ADD TO CART</button></div></article>'}
+function renderRunwayRack(){
+ const root=document.getElementById("vq3DRack");if(!root)return;
+ const list=products.filter(p=>p.featured!==false).slice(0,8);
+ root.innerHTML=list.length?list.map((p,i)=>{
+  const pics=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);
+  const price=Number(p.price||0),discount=Number(p.discount||0),now=Math.round(price*(1-discount/100));
+  return '<article class="vqHangerCard" style="--rack-index:'+i+'"><div class="vqHanger"><span></span><i></i></div><a class="vqHangerPhoto" href="shop.html?department='+encodeURIComponent(p.department||"Women")+'">'+(pics[0]?'<img loading="lazy" src="'+safeText(pics[0])+'" alt="'+safeText(p.name)+'">':'<div class="vqHangerFallback">VELQORO</div>')+'<span class="vqHangerNo">0'+(i+1)+'</span></a><div class="vqHangerInfo"><small>'+safeText(p.department||p.cat||"THE EDIT")+'</small><b>'+safeText(p.name)+'</b><span>'+money(now)+(discount?'<del>'+money(price)+'</del>':'')+'</span><button type="button" onclick="add('+Number(p.id)+')">ADD TO BAG +</button></div></article>';
+ }).join(""):'<p class="vqRackLoading">NEW PIECES ARE COMING SOON.</p>';
+}
 function renderHomeCollections(){const root=document.getElementById("dynamicCollectionSections"),wrap=document.getElementById("dynamicCollections");if(!root||!wrap)return;const groups=[...new Set(products.map(p=>String(p.collection||"").trim()).filter(Boolean))];root.innerHTML=groups.map(name=>{const items=products.filter(p=>String(p.collection||"").trim()===name&&p.featured!==false).slice(0,4);return items.length?'<div class="sectionHead"><div><span class="eyebrow">CURATED COLLECTION</span><h2>'+safeText(name)+'</h2></div><a class="link" href="shop.html?collection='+encodeURIComponent(name)+'">VIEW COLLECTION →</a></div><div class="grid">'+items.map(homeCard).join("")+'</div>':""}).join("");wrap.style.display=root.innerHTML.trim()?"block":"none"}
 
 function count(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+(Number(b.qty)||0),0)}
